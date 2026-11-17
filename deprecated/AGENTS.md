@@ -2,7 +2,7 @@
 
 Shared instructions for the archived game under deprecated/. The root AGENTS.md determines the active implementation; these retained details do not reactivate the old game.
 
-SimCity — градостроительный симулятор. Основная кодовая база — порт на **TypeScript + Three.js** в `packages/`: bun-монорепо в корне репозитория. Симуляция идёт в Web Worker на фиксированном шаге 10 Гц, рендер Three.js и HUD на React в главном потоке. Rust + Bevy из дерева удалены и читаются только из истории (раздел в конце файла).
+Здесь описана архивная TypeScript + Three.js версия, её Web Worker 10 Гц и React HUD. Указанные ниже `packages/`, планы и команды относятся к архивной структуре: перед запуском проверь фактический путь и рабочий каталог `deprecated/`. Они не описывают основную игру из корневого AGENTS.md. Rust + Bevy читается только как история.
 
 ## TypeScript + Three.js порт
 
