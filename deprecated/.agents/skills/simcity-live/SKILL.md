@@ -1,19 +1,21 @@
 ---
 name: simcity-live
-description: Use when you need to see or drive the running SimCity game — take a screenshot, read what the city is doing (budget, advisor, fields, supply, coverage, a tool's verdict at a tile, buildings of a district), set the time of day, step the clock, or change the world — headless, without a window on screen and without taking focus. Also when a change needs checking in the real game rather than in unit tests.
+description: "Inspect the archived SimCity worker game under deprecated/ only. For an explicitly requested simulation experiment use a disposable test world. The active waterfront game has a separate workflow."
 ---
 
 # Вести архивную игру вживую
+
+Use observation only for a status question. For an authorized experiment use a separate test world. Compare the before and after snapshot and rendered frame at the same camera and tick. Check whether the command took effect before retrying. Report unavailable historical harnesses without falling back to the user’s live game.
 
 Этот навык относится только к `deprecated/`. Читать его `AGENTS.md`, запускать команды из этой папки и использовать доступные нативные инструменты текущего клиента. Он не описывает активную реализацию в корне.
 
 Игра открывается в headless Chromium через Playwright и управляется через `window.__sim`. Хелперы — `e2e/helpers/live.ts`. На экране ничего не появляется, фокус не забирается.
 
-**Не используйте** `osascript`, видимое окно, `sleep`-циклы и скриншоты экрана ОС. Окно `bun run desktop:dev` видимо; для агентских проверок его не запускают (AGENTS.md, «Desktop-оболочка»).
+**Не используйте** `osascript`, видимое окно, `sleep`-циклы и скриншоты экрана ОС. Не запускай видимое окно Electron. У архивной версии нет собственного пакета desktop.
 
 ## 1. Где запускать
 - Проверка в духе e2e — spec в `e2e/`, запуск `E2E_PORT=<свободный порт> bunx playwright test e2e/<spec>.ts --project=chromium`. Playwright сам поднимает `bun run dev` на этом порту и гасит его после прогона. Порт 5174 часто занят соседней сессией: сначала проверить `lsof -nP -iTCP:<port> -sTCP:LISTEN`.
-- Собранное приложение — `bun run desktop:build` (релиз) и `bun run desktop:build:test` (тестовая сборка того же коммита), затем `bun run desktop:e2e` (`SIMCITY_TEST_WINDOW=1`: без Dock и окна, рендер offscreen). В релизе `__sim` нет, DevTools нет, с `--remote-debugging-port` он завершается: всё, что ходит через `__sim`, гоняется на тестовой сборке. Экземпляр закрывать сразу после проверки.
+- [Сведения о прежней оболочке](../../../worker-reference.md#historical-packaging-only) относятся к истории. Команды desktop в корне проверяют другую игру. Для архивной версии используй изолированный Chromium и фактические методы в `packages/app/src/simApi.ts`.
 - `bun run dev` вручную (Vite, http://localhost:5174, COOP/COEP) — только когда страницу открывает свой headless-браузер. Сервер гасить за собой.
 
 ## 2. Открыть и остановить

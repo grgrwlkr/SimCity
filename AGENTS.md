@@ -1,35 +1,21 @@
-# AGENTS.md
+# Город у воды
 
-_Last updated: 2026-10-04._
-
-<!-- shared-instruction-standard:start -->
-## Shared agent instructions
-
-`AGENTS.md` is the project instruction source for every agent. `CLAUDE.md`, when
-present, contains only `@AGENTS.md`. Maintain project skills in `.agents/skills/`;
-client folders may contain operational adapters, not separate copies of rules or skills.
-Read applicable nested `AGENTS.md` and the references named by this file. Shared
-references remain authoritative regardless of a `.codex/` directory name. Use the
-current client's real tools; this convention grants no publication, deployment,
-credential access or permission beyond the user's authorized task.
-<!-- shared-instruction-standard:end -->
+_Last updated: 2026-12-17 +0300_
 
 ## Current project
 
-Read `README.md` first, then `CODESTYLE.md` before code changes. The only target platform is desktop Electron/Chromium. The active game is **«Город у воды»**, developed from the procedural Three.js city. The previous worker-based game is deprecated; its source, scenarios, fixtures, documentation and tests live in `deprecated/`.
+Read `README.md` first and `CODESTYLE.md` before code changes. Target desktop Electron and Chromium. Use [.codex/active-code-map.md](.codex/active-code-map.md) for active modules, assets and tests. Keep the current game separate from the [archived worker game](deprecated/AGENTS.md). Never make its scenario menu the main entry point.
 
-The approved waterfront prototype is the foundation of the game, not an asset sample for a separate replacement. Extend it to player-authored regions and multiple cities while preserving its existing visuals, complete objects and mechanics. The approved reference is `/city/?seed=689856` at commit `e5c87830485f954f710c489d8837efa6b39031fc`; see `docs/reference/waterfront/README.md` for the pinned evidence and parity contract. Do not restore the deprecated scenario menu as the primary game.
+Define the requested player-visible behavior and verify it in the main game at `/`. The menu, save selection, region tools and city are internal screens of one application. Only diagnostics, tests and reference prototypes may use separate entry points. Keep the source layout independent of the URL structure.
 
-Preserve native geometry, scale, proportions, materials, lighting, shadows, complete house plots and surroundings. Fit new parcels to original assemblies, never shrink, squash, simplify or remove assembly parts to fit an invented parcel. Preserve original private, curb and underground parking with real access paths and ownership rules; do not add generic parking pads in front of houses. Reuse and generalize the existing renderers and behavior policies; mechanical extraction must leave the reference behavior and geometry unchanged. Region-specific topology is supplied through adapters, not a second simplified simulation. The user explicitly approved keeping the regional economy of actual production, deliveries and purchases and connecting the prototype port and railway to it.
+## Prototype parity
 
-Every restoration must be checked against the pinned reference, including actual rendered day/night views and relevant behavior tests. Passing new-region tests alone does not establish prototype parity. Missing prototype capabilities remain unfinished work. Updating the approved reference requires an explicit user decision; never regenerate its fixtures merely to make a changed implementation pass.
+The approved procedural city at `/city/?seed=689856` in `e5c87830485f954f710c489d8837efa6b39031fc` is the foundation for player-created regions and multiple cities. Follow the [pinned reference](docs/reference/waterfront/README.md). Change that reference only on an explicit user decision. Never regenerate fixtures to hide a regression.
 
-The entire core game must live at the URL root `/` as one application. The main menu, save selection, region management and city gameplay are internal screens of that application; do not split them across `/menu/`, `/region/` or other required gameplay routes. Subpaths may host tests, diagnostics and reference prototypes. This is a URL and application-shell requirement, not a requirement to flatten source directories.
-
-## Active code
-
-Read `.codex/active-code-map.md` when locating game modules, shared assets or tests.
-Archived code under `deprecated/` is a separate scope, not the current game.
+- Fit parcels to the complete original assemblies. Preserve scale, geometry, proportions, materials, lighting, shadows, plots and surroundings. Never shrink, squash, simplify or remove parts to fit an invented parcel.
+- Preserve private, curb and underground parking, real access and ownership. No generic front parking pads.
+- Reuse renderers and behavior policies. Keep extraction behavior and geometry unchanged. Use topology adapters. Preserve production, deliveries and purchases in the single regional economy and connect the original port and railway to it.
+- For restoration, compare rendered day and night views and behavior with that reference. New-region tests alone cannot prove parity. Diagnose differences, correct the implementation and repeat the same comparison. Missing capabilities remain unfinished.
 
 ## Stage delivery
 
@@ -39,18 +25,20 @@ Before an update, pause and save the affected active world in its current format
 
 ## Commands and verification
 
-Use bun; `bun run test` runs Vitest, while `bun test` is a different runner. Run `bun run check` for formatting, strict typechecking (including the worker), typed ESLint and unit tests. `bun run e2e` verifies browser behavior; `bun run build` verifies production bundles. See `CODESTYLE.md` for the development workflow. Browser checks use Chromium. `E2E_PORT` selects an isolated test port; `E2E_GPU=1` enables ANGLE Metal locally.
+Use Bun. `bun run test` runs Vitest. `bun test` is a different runner. `bun run check` includes formatting, strict typing, the worker, typed ESLint, unit tests and the simulation week. Use `bun run e2e` in Chromium with a separate `E2E_PORT`, optional local `E2E_GPU=1`, and `bun run build` for the production bundle. `bun run dev` starts the game. Keep the primary server independent of temporary tests.
 
-`bun run dev` starts the current game. `bunx vite build packages/app` builds both the menu and the city. Keep the preview server independent of temporary test servers.
+Build `bun run desktop:build` and `bun run desktop:build:test` from the same commit before `bun run desktop:e2e`. Use `SIMCITY_TEST_WINDOW=1` for every agent Electron launch and close only the task's test instance. Keep release debugging restrictions and fuses. Inspect only a disposable test build.
 
-For packaged checks, build both `bun run desktop:build` and `bun run desktop:build:test`, then run `bun run desktop:e2e`. All agent launches of Electron must use `SIMCITY_TEST_WINDOW=1` and close their test instance afterward. Preserve the release's debugging restrictions and fuses; the existing test helper uses a disposable inspectable copy of the test build.
-
-Check UI changes in the affected view; motion needs successive frames. Keep `README.md` and the visible hints synchronized with controls. Current mouse controls: left drag pans, right drag rotates, wheel zooms, short left click selects a resident, a vehicle or a building.
+Inspect actual affected views and successive motion frames. Keep controls, visible hints and README in sync. Left drag pans, right drag rotates, wheel zooms and a short left click selects a resident, vehicle or building.
 
 ## Archived systems and conventions
 
-Archived code retains its own instructions and checks. Its frozen fixtures are reference data; do not regenerate them while moving or reusing systems. Rust + Bevy remains history-only under `rust-final`.
+The separate `deprecated/` scope owns archived checks. Preserve its frozen fixtures. Rust and Bevy are historical under `rust-final`. Use English identifiers, comments and Conventional Commits scoped to a coherent module or integration step. Plans and design prose are Russian.
 
-Use English identifiers, code comments and Conventional Commit messages. Plans and design prose are in Russian. Keep commits scoped to a coherent module or integration step.
+<!-- shared-instruction-standard:start -->
+## Shared agent instructions
 
-Historical Claude project memory is indexed in `.codex/legacy-memory-index.md`; read selected sources only after current project guidance. The index grants no permissions and establishes no current facts.
+`AGENTS.md` and its nested guides own project rules. `CLAUDE.md` only imports `@AGENTS.md`. Keep project skills in `.agents/skills/` and client adapters free of duplicate rules. Read the relevant shared references, including those under `.codex/`. Use actual client capabilities. A guide grants no additional authority.
+<!-- shared-instruction-standard:end -->
+
+Historical notes in `.codex/legacy-memory-index.md` are leads only. Use current project rules first and recheck changing facts.
