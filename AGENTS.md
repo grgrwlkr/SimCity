@@ -38,7 +38,7 @@ The separate `deprecated/` scope owns archived checks. Preserve its frozen fixtu
 <!-- shared-instruction-standard:start -->
 ## Shared agent instructions
 
-`AGENTS.md` and its nested guides own project rules. `CLAUDE.md` only imports `@AGENTS.md`. Keep project skills in `.agents/skills/` and client adapters free of duplicate rules. Read the relevant shared references, including those under `.codex/`. Use actual client capabilities. A guide grants no additional authority.
+`AGENTS.md` and its nested guides own project rules. `CLAUDE.md` only imports `@AGENTS.md`. Keep project skills in `.agents/skills/`. Client folders may contain only operational adapters, with no duplicate rules or skills. Read the relevant shared references, including those under `.codex/`. Use actual client capabilities. A guide grants no additional authority.
 <!-- shared-instruction-standard:end -->
 
 Historical notes in `.codex/legacy-memory-index.md` are leads only. Use current project rules first and recheck changing facts.
