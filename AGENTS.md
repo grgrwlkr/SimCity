@@ -1,6 +1,6 @@
 # Город у воды
 
-_Last updated: 2026-12-17 +0300_
+_Last updated: 2026-12-22 +0300_
 
 ## Current project
 
@@ -29,7 +29,7 @@ Use Bun. `bun run test` runs Vitest. `bun test` is a different runner. `bun run 
 
 Build `bun run desktop:build` and `bun run desktop:build:test` from the same commit before `bun run desktop:e2e`. Use `SIMCITY_TEST_WINDOW=1` for every agent Electron launch and close only the task's test instance. Keep release debugging restrictions and fuses. Inspect only a disposable test build.
 
-Inspect actual affected views and successive motion frames. Keep controls, visible hints and README in sync. Left drag pans, right drag rotates, wheel zooms and a short left click selects a resident, vehicle or building.
+Inspect affected views and successive motion frames. For a moving resident, vehicle or ship, compare the same seed, camera and simulation speed over a matched interval. Check the path through turns and stops. A still verifies placement only. Report the observed interval and any gaps. Keep controls, visible hints and README in sync. Left drag pans, right drag rotates, wheel zooms and a short left click selects a resident, vehicle or building.
 
 ## Archived systems and conventions
 
